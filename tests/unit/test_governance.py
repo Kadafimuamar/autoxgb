@@ -278,9 +278,7 @@ def test_target_proxy_wording_matches_severity():
         rng = np.random.default_rng(7)
         score = y.astype(float) + rng.normal(0, scale, len(y))
         df = pd.DataFrame({"default": y, "score": score})
-        proxies = [
-            f for f in check_leakage(df, "default").findings if f.code == "target_proxy"
-        ]
+        proxies = [f for f in check_leakage(df, "default").findings if f.code == "target_proxy"]
         assert len(proxies) == 1
         assert proxies[0].severity == severity
         assert phrase in proxies[0].message
